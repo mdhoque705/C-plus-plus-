@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files"><UniqueIdentifier>{D8B5C749-F26D-4C4D-88BB-19F48CB0B421}</UniqueIdentifier><Extensions>cpp;c;cc;cxx</Extensions></Filter>
+    <Filter Include="Header Files"><UniqueIdentifier>{714D8978-5DD8-4D56-9F99-5BB646715CC5}</UniqueIdentifier><Extensions>h;hpp;hxx</Extensions></Filter>
+    <Filter Include="Resource Files"><UniqueIdentifier>{B78A3ED3-829E-4429-B13C-A68B41B67133}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup><ClCompile Include="main.cpp"><Filter>Source Files</Filter></ClCompile><ClCompile Include="InvestmentCalculator.cpp"><Filter>Source Files</Filter></ClCompile></ItemGroup>
+  <ItemGroup><ClInclude Include="InvestmentCalculator.h"><Filter>Header Files</Filter></ClInclude></ItemGroup>
+  <ItemGroup><None Include="Pseudocode.txt"><Filter>Resource Files</Filter></None></ItemGroup>
+</Project>

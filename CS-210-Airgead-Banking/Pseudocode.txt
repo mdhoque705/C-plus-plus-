@@ -1,0 +1,85 @@
+AIRGEAD BANKING INVESTMENT CALCULATOR PSEUDOCODE
+
+START PROGRAM
+SET runAgain to Y
+
+WHILE runAgain equals Y
+    DISPLAY the Data Input heading
+
+    PROMPT the user for the initial investment amount
+    WHILE the initial investment amount is not a number greater than zero
+        DISPLAY an invalid-input message
+        PROMPT the user for the initial investment amount again
+    END WHILE
+
+    PROMPT the user for the monthly deposit
+    WHILE the monthly deposit is not a number greater than zero
+        DISPLAY an invalid-input message
+        PROMPT the user for the monthly deposit again
+    END WHILE
+
+    PROMPT the user for the annual interest rate
+    WHILE the annual interest rate is not a number greater than zero
+        DISPLAY an invalid-input message
+        PROMPT the user for the annual interest rate again
+    END WHILE
+
+    PROMPT the user for the number of years
+    WHILE the number of years is not a whole number greater than zero
+        DISPLAY an invalid-input message
+        PROMPT the user for the number of years again
+    END WHILE
+
+    CREATE an InvestmentCalculator object using the validated input values
+    DISPLAY the validated input values
+    PROMPT the user to press Enter to continue
+    WAIT for the user to press Enter
+
+    CALL the report-without-monthly-deposits operation
+    CALL the report-with-monthly-deposits operation
+
+    PROMPT the user to enter Y to test new values or N to exit
+    VALIDATE that the user's choice is Y or N
+    STORE the validated choice in runAgain
+END WHILE
+
+DISPLAY a closing message
+END PROGRAM
+
+
+REPORT WITHOUT ADDITIONAL MONTHLY DEPOSITS
+
+SET the monthly deposit used in the calculation to zero
+CALL the general report operation
+RETURN to the main program
+
+
+REPORT WITH ADDITIONAL MONTHLY DEPOSITS
+
+SET the monthly deposit used in the calculation to the user's monthly deposit
+CALL the general report operation
+RETURN to the main program
+
+
+GENERAL REPORT OPERATION
+
+SET closingBalance to the initial investment amount
+CALCULATE monthlyInterestRate as annualInterestRate divided by 100 divided by 12
+DISPLAY the report title
+DISPLAY the Year, Year End Balance, and Year End Earned Interest headings
+
+FOR each year from 1 through the number of years
+    SET yearEndEarnedInterest to zero
+
+    FOR each month from 1 through 12
+        CALCULATE monthlyInterest as closingBalance plus monthlyDeposit multiplied by monthlyInterestRate
+        ADD monthlyDeposit and monthlyInterest to closingBalance
+        ADD monthlyInterest to yearEndEarnedInterest
+    END FOR
+
+    DISPLAY the year number
+    DISPLAY closingBalance rounded to two decimal places
+    DISPLAY yearEndEarnedInterest rounded to two decimal places
+END FOR
+
+RETURN to the calling operation
